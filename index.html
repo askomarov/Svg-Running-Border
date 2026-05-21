@@ -1,0 +1,202 @@
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated border — примеры</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Общие paint-серверы для stroke: url(#…) — один раз на документ -->
+  <svg
+    class="ab-sprite"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+    focusable="false"
+    width="0"
+    height="0"
+  >
+    <defs>
+      <linearGradient
+        id="abStrokeGradLinear"
+        gradientUnits="objectBoundingBox"
+        x1="0"
+        y1="0"
+        x2="1"
+        y2="1"
+      >
+        <stop offset="0%" stop-color="#22d3ee" stop-opacity="1"/>
+        <stop offset="18%" stop-color="#22d3ee" stop-opacity="1"/>
+        <stop offset="45%" stop-color="#a855f7" stop-opacity="1"/>
+        <stop offset="72%" stop-color="#fb7185" stop-opacity="1"/>
+        <stop offset="100%" stop-color="#fb7185" stop-opacity="1"/>
+      </linearGradient>
+      <radialGradient
+        id="abStrokeGradRadial"
+        gradientUnits="objectBoundingBox"
+        cx="50%"
+        cy="50%"
+        r="65%"
+      >
+        <stop offset="0%" stop-color="red" stop-opacity="1"/>
+        <stop offset="25%" stop-color="green" stop-opacity="1"/>
+        <stop offset="50%" stop-color="blue" stop-opacity="1"/>
+        <stop offset="100%" stop-color="gold" stop-opacity="1"/>
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <main class="showcase">
+    <header class="showcase__intro">
+      <h1 class="showcase__title">Анимированная обводка <code>.ab</code></h1>
+      <p class="showcase__lead">
+        Размеры, радиусы, длина штриха, сплошной цвет или градиент по обводке (<code>ab--stroke-linear</code> /
+        <code>ab--stroke-radial</code>), фоны, picsum.
+      </p>
+    </header>
+
+    <div class="showcase__grid">
+      <!-- крупная «таблетка», зелёный фон -->
+      <div
+        class="ab ab--pill"
+        data-ab-radius="999"
+        data-ab-arc="14"
+        data-ab-stroke-width="3"
+        data-ab-duration="2.5"
+      >
+        <svg class="ab__svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect class="path" pathLength="100" />
+        </svg>
+        <div class="ab__content ab__content--pad">
+          <strong>Кнопка / баннер</strong>
+          <span class="ab__muted">radius 64px, arc 14, белая линия</span>
+        </div>
+      </div>
+
+      <!-- компактный тег, тёмный фон, короткая дуга, быстрее -->
+      <div
+        class="ab ab--tag ab--theme-dark"
+        data-ab-radius="30"
+        data-ab-arc="30"
+        data-ab-stroke-width="2"
+        data-ab-duration="1.55"
+      >
+        <svg class="ab__svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect class="path" pathLength="100" />
+        </svg>
+        <div class="ab__content ab__content--pad ab__content--tag">
+          <span class="ab__tag">live</span>
+          <span class="ab__muted">pill + <code>data-ab-duration</code></span>
+        </div>
+      </div>
+
+      <!-- карточка с градиентом, циановая обводка, длинная дуга -->
+      <div
+        class="ab ab--card ab--theme-sunset"
+        data-ab-radius="20"
+        data-ab-arc="28"
+        data-ab-stroke-width="3"
+        data-ab-duration="3.2"
+      >
+        <svg class="ab__svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect class="path" pathLength="100" />
+        </svg>
+        <div class="ab__content ab__content--pad">
+          <strong>Градиентный фон</strong>
+          <p class="ab__text">Длинный штрих (arc 28), обводка задаётся через <code>--ab-stroke</code> на модификаторе.</p>
+        </div>
+      </div>
+
+      <!-- градиентная обводка (линейная по bbox + прозрачные края в градиенте) -->
+      <div
+        class="ab ab--grad-line ab--stroke-linear"
+        data-ab-radius="20"
+        data-ab-arc="20"
+        data-ab-stroke-width="4"
+        data-ab-duration="3"
+      >
+        <svg class="ab__svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect class="path" pathLength="100" />
+        </svg>
+        <div class="ab__content ab__content--pad">
+          <strong>Градиент по штриху</strong>
+          <span class="ab__muted"><code>stroke: url(#abStrokeGradLinear)</code> · скруглённые концы дуги</span>
+        </div>
+      </div>
+
+      <!-- радиальный градиент по bbox — «пятно» бежит по периметру -->
+      <div
+        class="ab ab--grad-rad ab--stroke-radial"
+        data-ab-radius="16"
+        data-ab-arc="24"
+        data-ab-stroke-width="3"
+        data-ab-duration="4.5"
+      >
+        <svg class="ab__svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect class="path" pathLength="100" />
+        </svg>
+        <div class="ab__content ab__content--pad">
+          <strong>Радиальный градиент</strong>
+          <span class="ab__muted"><code>ab--stroke-radial</code> · свой градиент — свой <code>id</code> в <code>defs</code></span>
+        </div>
+      </div>
+
+      <!-- почти квадрат, малый радиус, оранжевая линия -->
+      <div
+        class="ab ab--square ab--theme-paper"
+        data-ab-radius="8"
+        data-ab-arc="12"
+        data-ab-stroke-width="4"
+        data-ab-duration="2.5"
+      >
+        <svg class="ab__svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect class="path" pathLength="100" />
+        </svg>
+        <div class="ab__content ab__content--pad">
+          <strong>Малый radius</strong>
+          <span class="ab__muted">8px, толстый stroke 4px, тёмный текст</span>
+        </div>
+      </div>
+
+      <!-- фото picsum на всю карточку -->
+      <div
+        class="ab ab--photo"
+        data-ab-radius="24"
+        data-ab-arc="18"
+        data-ab-stroke-width="3"
+        data-ab-duration="10"
+      >
+        <svg class="ab__svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect class="path" pathLength="100" />
+        </svg>
+        <div class="ab__content ab__content--media">
+          <img
+            class="ab__img"
+            src="https://picsum.photos/seed/svgborder/640/400"
+            alt=""
+            width="640"
+            height="400"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+      </div>
+
+      <!-- узкая полоска как progress / label -->
+      <div
+        class="ab ab--bar ab--theme-ink"
+        data-ab-radius="0"
+        data-ab-arc="22"
+        data-ab-stroke-width="2"
+        data-ab-duration="4"
+      >
+        <svg class="ab__svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect class="path" pathLength="100" />
+        </svg>
+        <div class="ab__content ab__content--pad ab__content--bar">
+          <span>Низкая высота — обводка масштабируется с блоком</span>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

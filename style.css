@@ -1,0 +1,339 @@
+@property --turn {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #333;
+  color: #fff;
+}
+
+.showcase {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.showcase__intro {
+  margin-bottom: 1.75rem;
+}
+
+.showcase__title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.showcase__title code {
+  font-size: 0.95em;
+  opacity: 0.9;
+}
+
+.showcase__lead,
+.showcase__h2 {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.showcase__h2 {
+  margin: 2rem 0 0.75rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.showcase__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.showcase__legacy {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.showcase__legacy svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* --- карточки-примеры --- */
+.ab--pill {
+  min-height: 120px;
+  background-color: #5e9a1b;
+  background-image: linear-gradient(145deg, #80d730 0%, #4a7a14 100%);
+  color: #0f1905;
+}
+
+.ab--tag {
+  width: fit-content;
+  max-width: 100%;
+  --ab-stroke: #7cffb6;
+}
+
+.ab--theme-dark {
+  background: linear-gradient(180deg, #1e1e22 0%, #121218 100%);
+  color: #f2f2f4;
+}
+
+.ab--card {
+  min-height: 160px;
+  --ab-stroke: #5cf0ff;
+}
+
+.ab--theme-sunset {
+  background: linear-gradient(125deg, #2d1f4e 0%, #7c2d6b 45%, #c94b4b 100%);
+  color: #fff;
+}
+
+.ab--square {
+  min-height: 140px;
+  max-width: 220px;
+  --ab-stroke: #ff8c42;
+}
+
+.ab--theme-paper {
+  background: #f4efe6;
+  color: #1a1410;
+}
+
+.ab--photo {
+  grid-column: span 1;
+  min-height: 200px;
+  aspect-ratio: 16 / 10;
+  background: #111;
+  --ab-stroke: rgba(255, 255, 255, 0.92);
+  overflow: clip;
+}
+
+@media (min-width: 720px) {
+  .ab--photo {
+    grid-column: span 2;
+  }
+}
+
+.ab--bar {
+  grid-column: 1 / -1;
+  min-height: 48px;
+  --ab-stroke: #a78bfa;
+}
+
+.ab--theme-ink {
+  background: #0c0c10;
+  color: #e8e6f0;
+}
+
+.ab__content--pad {
+  padding: 1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  justify-content: center;
+}
+
+.ab__content--tag {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+}
+
+.ab__content--bar {
+  padding: 0.65rem 1rem;
+}
+
+.ab__content--media {
+  display: flex;
+  min-height: 0;
+}
+
+.ab__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  display: block;
+}
+
+.ab__muted {
+  font-size: 0.8rem;
+  opacity: 0.78;
+}
+
+.ab__text {
+  font-size: 0.88rem;
+  line-height: 1.4;
+  margin: 0.25rem 0 0;
+  opacity: 0.92;
+}
+
+.ab__tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  background: rgba(124, 255, 182, 0.12);
+  color: #7cffb6;
+}
+
+/*
+  Блок с анимированной обводкой:
+  <div class="ab" data-ab-radius="64" data-ab-arc="14" …>
+    <svg class="ab__svg"><rect class="path" pathLength="100"/></svg>
+    <div class="ab__content">…</div>
+  </div>
+
+  Атрибуты — только числа (typed attr(..., length|time) везде кривой):
+  data-ab-radius — px (999 = полная «таблетка»), data-ab-stroke-width — px,
+  data-ab-arc — доля pathLength 0…100, data-ab-duration — секунды.
+  Обход: style с --ab-radius, --ab-stroke-width и т.д.
+  pathLength="100" на rect — обязателен.
+  Скругление: у rect путь смещён на stroke/2; rx капаем как у «таблетки» (50cqmin по svg)
+  и вычитаем половину stroke, чтобы линия совпадала с border-radius блока.
+
+  Градиент на штрихе: в документе один раз <defs> (см. .ab-sprite в index), классы
+  .ab--stroke-linear | .ab--stroke-radial → stroke: url(#…). objectBoundingBox — свой bbox на каждый rect.
+  Свой градиент: продублируй <linearGradient id="уникальный"> и задай .path { stroke: url(#уникальный) }
+  или модификатор .ab--stroke-paint + --ab-stroke-paint: url(#id).
+  Плавное «затухание концов именно дуги» вдоль path нативно нет — только размытие (filter) или маска/JS.
+*/
+.ab {
+  --ab-rad-px: attr(data-ab-radius number, 12);
+  --ab-radius: calc(var(--ab-rad-px, 12) * 1px);
+  --ab-arc: attr(data-ab-arc number, 12);
+  --ab-sw-px: attr(data-ab-stroke-width number, 3);
+  --ab-stroke-width: calc(var(--ab-sw-px, 3) * 1px);
+  --ab-sec: attr(data-ab-duration number, 2.5);
+  --ab-duration: calc(var(--ab-sec, 2.5) * 1s);
+
+  position: relative;
+  display: flex;
+  border-radius: var(--ab-radius, 12px);
+  isolation: isolate;
+}
+
+.ab__svg {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  fill: none;
+}
+
+.ab__content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+.path {
+  --turn: 0;
+  animation: chase var(--ab-duration, 2.5s) linear infinite;
+}
+
+/* обводка под любой размер + радиус родителя */
+.ab .path {
+  --len: 100;
+  --arc: var(--ab-arc, 12);
+
+  fill: none;
+  stroke: var(--ab-stroke, #fff);
+  stroke-width: var(--ab-stroke-width, 3px);
+  vector-effect: non-scaling-stroke;
+  paint-order: stroke fill;
+
+  x: calc(var(--ab-stroke-width, 3px) / 2);
+  y: calc(var(--ab-stroke-width, 3px) / 2);
+  width: calc(100% - var(--ab-stroke-width, 3px));
+  height: calc(100% - var(--ab-stroke-width, 3px));
+  /* середина штриха ближе к внешнему скруглению */
+  rx: max(0px, var(--ab-radius, 12px) - var(--ab-stroke-width, 3px) / 2);
+
+  stroke-dasharray: var(--arc) calc(var(--len) - var(--arc));
+  stroke-dashoffset: calc(-1 * var(--turn) * var(--len));
+}
+
+/* svg = query container: 50cqmin совпадает с clamp border-radius при огромном r */
+@supports (container-type: size) {
+  .ab__svg {
+    container-type: size;
+  }
+
+  .ab .path {
+    rx: max(
+      0px,
+      min(var(--ab-radius, 12px), 50cqmin) - var(--ab-stroke-width, 3px) / 2
+    );
+  }
+}
+
+.ab-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.ab--grad-line {
+  min-height: 130px;
+  background: linear-gradient(160deg, #0f172a 0%, #1e1b4b 100%);
+  color: #e2e8f0;
+}
+
+.ab--grad-rad {
+  min-height: 130px;
+  background: #0c0a09;
+  color: #fafaf9;
+}
+
+.ab--stroke-linear .path {
+  stroke: url(#abStrokeGradLinear);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ab--stroke-radial .path {
+  stroke: url(#abStrokeGradRadial);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ab--stroke-paint .path {
+  stroke: var(--ab-stroke-paint, url(#abStrokeGradLinear));
+}
+
+/* демо: svg без класса ab__svg */
+svg:not(.ab__svg) .path {
+  --len: 800;
+  --arc: 90;
+  stroke-dasharray: var(--arc) calc(var(--len) - var(--arc));
+  stroke-dashoffset: calc(-1 * var(--turn) * var(--len));
+}
+
+@keyframes chase {
+  from {
+    --turn: 0;
+  }
+  to {
+    --turn: 1;
+  }
+}
